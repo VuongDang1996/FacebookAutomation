@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 36 40% 97%;
+  --foreground: 208 33% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 208 33% 14%;
+  --primary: 203 88% 38%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 31 81% 91%;
+  --secondary-foreground: 22 41% 26%;
+  --muted: 36 30% 92%;
+  --muted-foreground: 210 11% 37%;
+  --accent: 142 36% 88%;
+  --accent-foreground: 141 52% 20%;
+  --border: 37 24% 82%;
+  --input: 37 24% 82%;
+  --ring: 203 88% 38%;
+  --success: 146 62% 33%;
+  --danger: 0 72% 48%;
+  --warn: 32 94% 45%;
+  --radius: 0.8rem;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(14, 165, 233, 0.16), transparent 30%),
+    radial-gradient(circle at 85% 20%, rgba(234, 88, 12, 0.12), transparent 25%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.8), rgba(245, 248, 255, 0.85));
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.card-grid {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.preview-scroll {
+  scrollbar-width: thin;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-in-from-bottom {
+  from { transform: translateY(8px); }
+  to   { transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fade-in 200ms ease, slide-in-from-bottom 200ms ease;
+}
+
+  .dark {
+    --background: 222 28% 10%;
+    --foreground: 210 20% 92%;
+    --card: 222 26% 14%;
+    --card-foreground: 210 20% 92%;
+    --primary: 203 88% 50%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 30 30% 20%;
+    --secondary-foreground: 31 60% 80%;
+    --muted: 220 20% 18%;
+    --muted-foreground: 210 15% 58%;
+    --accent: 142 30% 22%;
+    --accent-foreground: 141 52% 72%;
+    --border: 220 18% 24%;
+    --input: 220 18% 24%;
+    --ring: 203 88% 50%;
+    --success: 146 55% 42%;
+    --danger: 0 65% 55%;
+    --warn: 32 90% 52%;
+  }
